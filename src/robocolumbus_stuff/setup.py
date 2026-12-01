@@ -32,6 +32,7 @@ setup(
             'speaker_node = robocolumbus_stuff.speaker_node:main',
             'controller_node = robocolumbus_stuff.controller_node:main',
             'pcd_node = robocolumbus_stuff.pcd_node:main',
+            'cmd_vel_test_node = robocolumbus_stuff.cmd_vel_test_node:main',
         ],
     },
 )

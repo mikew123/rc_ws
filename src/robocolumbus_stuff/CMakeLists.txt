@@ -47,14 +47,33 @@ install(TARGETS tof_node wheel_controler_node imu_gps_node
 
 ament_python_install_package(${PROJECT_NAME})
 
-install(PROGRAMS
-  robocolumbus_stuff/cone_node.py
-  robocolumbus_stuff/controller_node.py
-  robocolumbus_stuff/nav_node.py
-  robocolumbus_stuff/pcd_node.py
-  robocolumbus_stuff/speaker_node.py
-  robocolumbus_stuff/teleop_node.py
+install(PROGRAMS robocolumbus_stuff/cone_node.py
   DESTINATION lib/${PROJECT_NAME}
+  RENAME cone_node
+)
+install(PROGRAMS robocolumbus_stuff/controller_node.py
+  DESTINATION lib/${PROJECT_NAME}
+  RENAME controller_node
+)
+install(PROGRAMS robocolumbus_stuff/nav_node.py
+  DESTINATION lib/${PROJECT_NAME}
+  RENAME nav_node
+)
+install(PROGRAMS robocolumbus_stuff/pcd_node.py
+  DESTINATION lib/${PROJECT_NAME}
+  RENAME pcd_node
+)
+install(PROGRAMS robocolumbus_stuff/speaker_node.py
+  DESTINATION lib/${PROJECT_NAME}
+  RENAME speaker_node
+)
+install(PROGRAMS robocolumbus_stuff/teleop_node.py
+  DESTINATION lib/${PROJECT_NAME}
+  RENAME teleop_node
+)
+install(PROGRAMS robocolumbus_stuff/cmd_vel_test_node.py
+  DESTINATION lib/${PROJECT_NAME}
+  RENAME cmd_vel_test_node
 )
 
 install(DIRECTORY launch resource

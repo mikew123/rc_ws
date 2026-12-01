@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """
 Robocolumbus26 pointcloud node.
 

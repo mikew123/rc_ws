@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Robocolumbus25 speaker node.
 
 Listens for JSON `json_msg` commands and speaks text using the system

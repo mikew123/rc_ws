@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Robocolumbus25 Cone detection node.
 
 Processes camera detections and LIDAR scans to detect and publish cone
