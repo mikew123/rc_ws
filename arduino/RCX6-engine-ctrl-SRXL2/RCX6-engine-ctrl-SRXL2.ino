@@ -286,10 +286,10 @@ void resetWatchdogTimer() {
 * And executes the Ackermann conversion after each PID sample
 * The angular velocity does not have a PID loop (no servo encoder)
 *********************************************************/
-float coeffA = 0.2;  // proportional scale
-float coeffB = 0.04; // integral scale
-float coeffDA = 0.15;  // diff proportional scale
-float coeffDB = 0.075; // diff integral scale
+float coeffA  = 0.08; //0.2;  // proportional scale
+float coeffB  = 0.08; //0.04; // integral scale
+float coeffDA = 0.3; //0.15;  // diff proportional scale
+float coeffDB = 0.15; //0.075; // diff integral scale
 float coeffDd = 0.5; // diff decay rate
 int encPerMeter = 6000; // encoder counts per meter
 
@@ -463,7 +463,7 @@ const float maxSteeringRad = 0.698; // ~40 deg at steer percent=100
 
 float throttlePctPerMpsScale = 1.0;  // mpy 1.0 = no scale
 // float throttlePctDeadZoneAdj = 0.0;  // add Adj
-float steerCenterPctAdj = 0.0;       // add Adj
+float steerCenterPctAdj = -5.0; //0.0;       // add Adj
 float wheelBaseAdj = 0.0;            // add Adj
 
 // TODO: read values in PID loop and calculate using scale in PID loop?
@@ -1006,11 +1006,11 @@ void loop() {
 
   getJsonMsgs();
 
+  pidLoopCode();
+
   srxLoopCode();
 
   pwmLoopCode();
-
-  pidLoopCode();
 
   sendMsgs(loopMillis);
 

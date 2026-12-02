@@ -47,9 +47,9 @@ class CmdVelTestNode(Node):
 
         elif self.smState == 1 :
             if stateChange :
-                self.smTimeOut = curTime + 2.0
-            linearX = 0.25
-            angularZ = 0.0
+                self.smTimeOut = curTime + 4.0
+            linearX = 0.125
+            angularZ = linearX*0.5
             if curTime >= self.smTimeOut :
                 self.smState = 2
 
@@ -63,9 +63,9 @@ class CmdVelTestNode(Node):
 
         elif self.smState == 3 :
             if stateChange :
-                self.smTimeOut = curTime + 2.0
-            linearX = -0.25
-            angularZ = 0.0
+                self.smTimeOut = curTime + 4.0
+            linearX = -0.125
+            angularZ = -linearX*0.5
             if curTime >= self.smTimeOut :
                 self.smState = 0
 
