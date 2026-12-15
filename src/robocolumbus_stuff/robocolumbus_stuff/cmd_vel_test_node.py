@@ -7,6 +7,7 @@
 
 import rclpy
 import time
+import math
 
 from rclpy.node import Node
 from geometry_msgs.msg import Twist
@@ -29,6 +30,10 @@ class CmdVelTestNode(Node):
         time.sleep(1)
 
     def sm_timer_callback(self) -> None :
+        # self.starPattern()
+        self.hcirPattern()
+
+    def starPattern(self) -> None :      
         curTime = time.monotonic()
 
         stateChange:bool = self.smState != self.smStateLast
@@ -50,7 +55,7 @@ class CmdVelTestNode(Node):
                 self.smTimeOut = curTime + 4.0
             linearX = 0.125
             angularZ = linearX*0.5
-            if curTime >= self.smTimeOut :
+            if curTime >= self.smTimeOut : 
                 self.smState = 2
 
         elif self.smState == 2 :
@@ -74,6 +79,59 @@ class CmdVelTestNode(Node):
         cmd_vel.angular.z = angularZ
         self.cmd_vel_publisher.publish(cmd_vel)
 
+    def hcirPattern(self) -> None :      
+        curTime = time.monotonic()
+
+        stateChange:bool = self.smState != self.smStateLast
+        self.smStateLast = self.smState
+
+        linearX = 0.0
+        angularZ = 0.0
+
+        radius = 1.5
+        hcir = math.pi*radius /2 ### reduce for initial test
+        linx = 0.25
+        T = hcir/linx
+        angz = (hcir/radius)/T
+
+        if self.smState == 0 :
+            if stateChange :
+                self.smTimeOut = curTime + 1.0
+            linearX = 0.0
+            angularZ = 0.0
+            if curTime >= self.smTimeOut :
+                self.smState = 1
+
+        elif self.smState == 1 :
+            if stateChange :
+                self.smTimeOut = curTime + T
+            linearX = linx
+            angularZ = angz
+            if curTime >= self.smTimeOut : 
+                self.smState = 2
+
+        elif self.smState == 2 :
+            if stateChange :
+                self.smTimeOut = curTime + 1.0
+            linearX = 0.0
+            angularZ = 0.0
+            if curTime >= self.smTimeOut :
+                self.smState = 3
+
+        elif self.smState == 3 :
+            if stateChange :
+                self.smTimeOut = curTime + T
+            linearX = -linx
+            angularZ = -angz
+            if curTime >= self.smTimeOut :
+                self.smState = 0
+
+        cmd_vel = Twist()
+        cmd_vel.linear.x = linearX
+        cmd_vel.angular.z = angularZ
+        self.cmd_vel_publisher.publish(cmd_vel)
+
+        # self.get_logger().info(f"{cmd_vel.linear.x=} {cmd_vel.angular.z}")
 
 def main(args=None):
     rclpy.init(args=args)

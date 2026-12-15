@@ -463,7 +463,7 @@ const float maxSteeringRad = 0.698; // ~40 deg at steer percent=100
 
 float throttlePctPerMpsScale = 1.0;  // mpy 1.0 = no scale
 // float throttlePctDeadZoneAdj = 0.0;  // add Adj
-float steerCenterPctAdj = -5.0; //0.0;       // add Adj
+float steerCenterPctAdj = -25.0; //0.0;       // add Adj
 float wheelBaseAdj = 0.0;            // add Adj
 
 // TODO: read values in PID loop and calculate using scale in PID loop?
